@@ -1,0 +1,20 @@
+:root {
+  --bg: #0b1020;
+  --surface: #121a2d;
+  --surface-2: #18233b;
+  --border: #293650;
+
+  --text: #eef3ff;
+  --muted: #a4b0c8;
+
+  --accent: #818cf8;
+  --result: #34d399;
+  --warn: #fbbf24;
+  --purple: #c084fc;
+  --red: #fc8484;
+
+  --radius-lg: 18px;
+  --radius-md: 15px;
+  --radius-sm: 10px;
+  --radius-pill: 999px;
+}

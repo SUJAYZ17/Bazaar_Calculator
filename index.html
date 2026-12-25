@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1020" />
+    <title>BazaarCalc — Market Weight & Price Calculator</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/layout.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <h1 class="app-title">Calculator</h1>
+        </div>
+        <button type="button" class="btn-reset" id="reset-btn">Reset</button>
+      </header>
+
+      <nav class="tab-bar" role="tablist" aria-label="Calculators">
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tab-weight-price"
+          aria-selected="true"
+          aria-controls="panel-weight-price"
+          data-tab="weight-price"
+        >
+          Weight / Price
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tab-percentage"
+          aria-selected="false"
+          aria-controls="panel-percentage"
+          data-tab="percentage"
+        >
+          Percentage
+        </button>
+        <button
+          type="button"
+          class="tab-btn is-hidden"
+          role="tab"
+          id="tab-pieces"
+          aria-selected="false"
+          aria-controls="panel-pieces"
+          data-tab="pieces"
+          disabled
+          title="Planned plug-in slot"
+        >
+          Per-Piece
+        </button>
+      </nav>
+
+      <!-- Tab 1: Weight / Price -->
+      <section
+        class="panel"
+        role="tabpanel"
+        id="panel-weight-price"
+        aria-labelledby="tab-weight-price"
+        data-tab="weight-price"
+        data-accent="emerald"
+      >
+        <div class="mode-toggle" role="group" aria-label="Weight and price mode">
+          <button type="button" class="mode-btn is-active" data-wp-mode="weight">
+            Find Weight
+          </button>
+          <button type="button" class="mode-btn" data-wp-mode="price">
+            Find Price
+          </button>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="base-rate">Rate</label>
+          <div class="input-box">
+            <span class="prefix">₹</span>
+            <input
+              id="base-rate"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              step="any"
+            />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="base-qty">Per</label>
+          <div class="input-row">
+            <div class="input-box">
+              <input
+                id="base-qty"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="any"
+                value="1"
+              />
+            </div>
+            <select id="base-unit" class="select-box" aria-label="Base unit">
+              <option value="1000" selected>kg</option>
+              <option value="1">g</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="target-input" id="wp-target-label">
+            Budget
+          </label>
+          <div class="input-row">
+            <div class="input-box">
+              <span class="prefix" id="wp-target-prefix">₹</span>
+              <input
+                id="target-input"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="any"
+              />
+            </div>
+            <select
+              id="target-unit"
+              class="select-box is-hidden"
+              aria-label="Desired weight unit"
+            >
+              <option value="1000" selected>kg</option>
+              <option value="1">g</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" class="btn-calculate" id="wp-calculate-btn">
+          Calculate
+        </button>
+
+        <div class="result-card is-hidden" id="wp-result-card" aria-live="polite">
+          <span class="result-label" id="wp-result-label">YOU GET</span>
+          <div class="result-primary" id="wp-result-primary">—</div>
+          <div class="result-secondary" id="wp-result-secondary"></div>
+          <div class="result-hint" id="wp-result-hint"></div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Percentage -->
+      <section
+        class="panel is-hidden"
+        role="tabpanel"
+        id="panel-percentage"
+        aria-labelledby="tab-percentage"
+        data-tab="percentage"
+        data-accent="gold"
+      >
+        <div class="mode-toggle" role="group" aria-label="Percentage mode">
+          <button type="button" class="mode-btn is-active" data-pct-mode="of-amount">
+            Find Amount
+          </button>
+          <button type="button" class="mode-btn" data-pct-mode="what-pct">
+            Find % 
+          </button>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="pct-field-1" id="pct-label-1">
+            Amount
+          </label>
+          <div class="input-box">
+            <span class="prefix" id="pct-prefix-1">₹</span>
+            <input
+              id="pct-field-1"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              step="any"
+            />
+            <span class="suffix is-hidden" id="pct-suffix-1">%</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="pct-field-2" id="pct-label-2">
+            Percentage
+          </label>
+          <div class="input-box">
+            <span class="prefix is-hidden" id="pct-prefix-2">₹</span>
+            <span class="prefix" id="pct-suffix-2">%</span>
+            <input
+              id="pct-field-2"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              step="any"
+            /> 
+          </div>
+        </div>
+
+        <button type="button" class="btn-calculate" id="pct-calculate-btn">
+          Calculate
+        </button>
+
+        <div class="result-card is-hidden" id="pct-result-card" aria-live="polite">
+          <span class="result-label" id="pct-result-label">VALUE</span>
+          <div class="result-primary" id="pct-result-primary">—</div>
+          <div class="result-secondary" id="pct-result-secondary"></div>
+          <div class="result-hint" id="pct-result-hint"></div>
+        </div>
+      </section>
+
+      <!-- Future Tab 3 Slot -->
+      <section
+        class="panel is-hidden"
+        role="tabpanel"
+        id="panel-pieces"
+        aria-labelledby="tab-pieces"
+        data-tab="pieces"
+        data-accent="purple"
+      ></section>  
+    </main>
+
+    <script src="./js/app.js" defer></script>
+  </body>
+</html>
